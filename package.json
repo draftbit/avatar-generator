@@ -3,7 +3,7 @@
   "description": "Avatar Generator by Draftbit",
   "version": "2.0.0",
   "private": true,
-  "packageManager": "yarn@4.17.0",
+  "packageManager": "yarn@4.19.0",
   "license": "MIT",
   "keywords": [
     "personas",
