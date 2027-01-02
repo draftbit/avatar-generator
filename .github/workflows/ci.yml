@@ -1,0 +1,26 @@
+name: CI
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.23.1"
+          package-manager-cache: false
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn build
+      - name: Smoke test the built entry point
+        run: |
+          grep -q 'id="root"' dist/index.html
+          entry=$(grep -oE '/assets/[^"]+\.js"' dist/index.html | head -1 | tr -d '"')
+          test -n "$entry" && test -s "dist$entry"
+          node --check "dist$entry"
